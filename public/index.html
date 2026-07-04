@@ -15,17 +15,8 @@
     <div class="auth-logo">💸</div>
     <h1>Finance Tracker</h1>
 
-    <form id="setup-form" class="hidden" autocomplete="on">
-      <p class="auth-sub">Welcome! Choose a password to protect your finances. Your browser can remember it for you.</p>
-      <input type="text" name="username" autocomplete="username" value="finance" class="visually-hidden" tabindex="-1" aria-hidden="true">
-      <input type="password" name="password" id="setup-password" placeholder="New password" autocomplete="new-password" required minlength="4">
-      <input type="password" id="setup-confirm" placeholder="Confirm password" autocomplete="new-password" required minlength="4">
-      <button type="submit" class="btn btn-primary btn-block">Set password</button>
-      <div class="auth-error" id="setup-error"></div>
-    </form>
-
     <form id="login-form" class="hidden" autocomplete="on">
-      <p class="auth-sub">Enter your password to unlock.</p>
+      <p class="auth-sub">Enter your password to unlock. Your browser can remember it for you.</p>
       <input type="text" name="username" autocomplete="username" value="finance" class="visually-hidden" tabindex="-1" aria-hidden="true">
       <input type="password" name="password" id="login-password" placeholder="Password" autocomplete="current-password" required>
       <button type="submit" class="btn btn-primary btn-block">Unlock</button>

@@ -937,13 +937,11 @@ function renderBills(view) {
 
 // ===================== auth & boot =====================
 
-function showAuth(mode) {
+function showAuth() {
   $('#app').classList.add('hidden');
   $('#auth-screen').classList.remove('hidden');
-  $('#setup-form').classList.toggle('hidden', mode !== 'setup');
-  $('#login-form').classList.toggle('hidden', mode !== 'login');
-  const focusEl = mode === 'setup' ? $('#setup-password') : $('#login-password');
-  setTimeout(() => focusEl && focusEl.focus(), 50);
+  $('#login-form').classList.remove('hidden');
+  setTimeout(() => $('#login-password') && $('#login-password').focus(), 50);
 }
 
 async function startApp() {
@@ -964,20 +962,8 @@ async function init() {
   const res = await api('/api/status');
   const status = await res.json();
   if (status.authed) return startApp();
-  showAuth(status.needsSetup ? 'setup' : 'login');
+  showAuth();
 }
-
-$('#setup-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const pw = $('#setup-password').value;
-  if (pw !== $('#setup-confirm').value) {
-    $('#setup-error').textContent = 'Passwords do not match.';
-    return;
-  }
-  const res = await api('/api/setup', { method: 'POST', body: JSON.stringify({ password: pw }) });
-  if (res.ok) startApp();
-  else $('#setup-error').textContent = (await res.json()).error || 'Setup failed.';
-});
 
 $('#login-form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -986,8 +972,11 @@ $('#login-form').addEventListener('submit', async (e) => {
   if (res.ok) {
     $('#login-password').value = '';
     startApp();
-  } else {
+  } else if (res.status === 401) {
     $('#login-error').textContent = 'Incorrect password — try again.';
+  } else {
+    const body = await res.json().catch(() => ({}));
+    $('#login-error').textContent = body.error || 'Login failed — server error.';
   }
 });
 
