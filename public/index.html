@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finance Tracker</title>
+<meta name="theme-color" content="#4f63f5">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Auth screens -->
+<div id="auth-screen" class="auth-screen hidden">
+  <div class="auth-card">
+    <div class="auth-logo">💸</div>
+    <h1>Finance Tracker</h1>
+
+    <form id="setup-form" class="hidden" autocomplete="on">
+      <p class="auth-sub">Welcome! Choose a password to protect your finances. Your browser can remember it for you.</p>
+      <input type="text" name="username" autocomplete="username" value="finance" class="visually-hidden" tabindex="-1" aria-hidden="true">
+      <input type="password" name="password" id="setup-password" placeholder="New password" autocomplete="new-password" required minlength="4">
+      <input type="password" id="setup-confirm" placeholder="Confirm password" autocomplete="new-password" required minlength="4">
+      <button type="submit" class="btn btn-primary btn-block">Set password</button>
+      <div class="auth-error" id="setup-error"></div>
+    </form>
+
+    <form id="login-form" class="hidden" autocomplete="on">
+      <p class="auth-sub">Enter your password to unlock.</p>
+      <input type="text" name="username" autocomplete="username" value="finance" class="visually-hidden" tabindex="-1" aria-hidden="true">
+      <input type="password" name="password" id="login-password" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit" class="btn btn-primary btn-block">Unlock</button>
+      <div class="auth-error" id="login-error"></div>
+    </form>
+  </div>
+</div>
+
+<!-- App shell -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <a class="brand" href="#/track">💸 <span>Finance Tracker</span></a>
+    <nav class="main-nav" id="main-nav">
+      <a href="#/track" data-nav="track"><span class="nav-icon">📅</span><span>Track</span></a>
+      <a href="#/budgets" data-nav="budgets"><span class="nav-icon">📊</span><span>Budgets</span></a>
+      <a href="#/bills" data-nav="bills"><span class="nav-icon">🧾</span><span>Bills</span></a>
+    </nav>
+    <div class="topbar-right">
+      <span id="save-status" class="save-status" title="Sync status"></span>
+      <button id="logout-btn" class="btn btn-ghost btn-sm" title="Lock">Lock</button>
+    </div>
+  </header>
+  <main id="view"></main>
+</div>
+
+<script src="app.js" type="module"></script>
+</body>
+</html>
